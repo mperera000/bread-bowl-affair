@@ -100,20 +100,28 @@ async function banter(event, picked = "") {
     if (error || !data?.line) throw error || new Error("no line");
     return { who: data.speaker, line: data.line, ai: true };
   } catch {
-    const pool = FALLBACK[event];
-    return { who: event === "right" || event === "win" ? "Detective Pierce" : "Polly Grafter", line: pool[Math.floor(Math.random() * pool.length)], ai: false };
+    return prewritten(event);
   } finally { clearTimeout(timer); }
 }
 
-function putLine(whoEl, lineEl, box, r) {
+function prewritten(event) {
+  const pool = FALLBACK[event];
+  return { who: event === "right" || event === "win" ? "Detective Pierce" : "Polly Grafter", line: pool[Math.floor(Math.random() * pool.length)], ai: false };
+}
+
+// instant: show the whole line at once (result card); otherwise type it out.
+function putLine(whoEl, lineEl, box, r, instant = false) {
+  clearInterval(lineEl._t);
   whoEl.textContent = r.who;
-  lineEl.innerHTML = "";
   box.classList.toggle("bad", r.who === "Polly Grafter");
+  const badge = () => { if (r.ai) lineEl.insertAdjacentHTML("beforeend", ' <span class="ai">written live by Claude</span>'); };
+  if (instant) { lineEl.textContent = r.line; badge(); return; }
+  lineEl.innerHTML = "";
   let i = 0;
-  const t = setInterval(() => {
+  lineEl._t = setInterval(() => {
     lineEl.textContent = r.line.slice(0, ++i);
-    if (i >= r.line.length) { clearInterval(t); if (r.ai) lineEl.insertAdjacentHTML("beforeend", ' <span class="ai">written live by Claude</span>'); }
-  }, 22);
+    if (i >= r.line.length) { clearInterval(lineEl._t); badge(); }
+  }, 18);
 }
 
 function renderHud() {
@@ -169,12 +177,16 @@ async function accuse() {
   $("res-title").className = `verdict ${right ? "" : "bad"}`;
   $("res-beat").textContent = right ? BEATS.right[S.solved - 1] : BEATS.wrong[S.misses - 1];
   $("res-next").textContent = over ? "Close the case" : "Next stop";
-  $("res-who").textContent = right ? "Detective Pierce" : "Polly Grafter";
-  $("res-line").innerHTML = "";
+  // No waiting: the card opens with a pre-written line, and Claude's live line
+  // lands in the speech bubble beside the scene when it's ready.
+  const event = right ? "right" : "wrong";
+  const quick = prewritten(event);
+  putLine($("res-who"), $("res-line"), $("res-line").parentElement, quick, true);
+  putLine($("who"), $("line"), $("speech"), quick, true);
   $("result").hidden = false;
-  const r = await banter(right ? "right" : "wrong", name);
-  putLine($("res-who"), $("res-line"), $("res-line").parentElement, r);
-  putLine($("who"), $("line"), $("speech"), r);
+  $("res-next").focus();
+  const game = S;
+  banter(event, name).then((r) => { if (r.ai && S === game) putLine($("who"), $("line"), $("speech"), r); });
 }
 
 async function next() {
