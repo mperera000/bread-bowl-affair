@@ -9,14 +9,14 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // Hidden layer: the first letters of the lines spell where Polly flies next.
 const STOPS = [
   {
-    place: "Pier 39", note: "where it began", scene: "s1", hidden: "BAKERY", hiddenNote: "Polly's next stop: the bakery on the Wharf.",
+    place: "Pier 39", note: "where it began", scene: "s1", hidden: "RETURN", hiddenNote: "Thieves always return to the scene of the crime. She's circling back to gloat at the bakery she robbed.",
     riddle: [
-      "By four o'clock I've eaten the Bridge",
-      "And every hill in town.",
-      "Keep moaning, horns: you sing to me",
-      "Each night I settle down.",
-      "Rise, sun, and I'll return them all,",
-      "Yes, every stolen thing.",
+      "Right around four, I eat the Bridge;",
+      "Each hill in town goes too.",
+      "The horns all moan a song for me;",
+      "Unseen, I drift on through.",
+      "Rise, sun, and I'll return them all.",
+      "No stolen thing I keep.",
     ],
     objs: [
       ["fog", "A jar of fog", "Grey and thin, drifting slowly inside the jar. The cork is loose."],
