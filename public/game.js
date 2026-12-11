@@ -105,8 +105,7 @@ const BEATS = {
     "There. On the tower rail, holding the bowl like a crown. She sees him.",
   ],
   wrong: [
-    "A flutter of green above the rooftops. She takes the first bite.",
-    "Crunch. The crust gives. Polly does not look back.",
+    "Crunch. Polly takes the first bite and does not look back. One bite left.",
     "The last bite. An empty bowl drops into the fog.",
   ],
 };
@@ -161,12 +160,16 @@ function putLine(whoEl, lineEl, box, r, instant = false) {
   }, 18);
 }
 
-const STEPS = 5;  // Polly starts 5 steps ahead; every right answer closes one.
+const STEPS = 5;
+const BITES = 2;  // a second wrong answer finishes the bowl  // Polly starts 5 steps ahead; every right answer closes one.
 function renderHud() {
   const steps = STEPS - S.solved;
   $("dist").textContent = steps <= 0 ? "Caught" : `${steps} step${steps > 1 ? "s" : ""}`;
-  $("bowl").innerHTML = [0, 1, 2].map((i) => `<span class="bite ${i < S.misses ? "gone" : ""}"></span>`).join("");
+  $("bowl").innerHTML = [...Array(BITES).keys()].map((i) => `<span class="bite ${i < S.misses ? "gone" : ""}"></span>`).join("");
   document.querySelectorAll(".seg").forEach((s, i) => s.classList.toggle("done", i < S.solved));
+  const last = S.misses === BITES - 1;
+  document.body.classList.toggle("danger", last);
+  $("danger").hidden = !last;
   $("tok-pierce").style.left = `${(S.solved / STEPS) * 100}%`;
   $("tok-pierce").classList.toggle("caught", S.solved >= STEPS);
 }
@@ -209,14 +212,14 @@ async function accuse() {
   document.querySelectorAll(`[data-id="${id}"]`).forEach((el) => el.classList.add(right ? "picked" : "crossed"));
   if (right) S.solved++; else S.misses++;
   renderHud();
-  const over = S.misses >= 3 || S.idx >= 4;
+  const over = S.misses >= BITES || S.idx >= 4;
 
   $("res-title").textContent = right ? "Correct." : "Wrong.";
   $("res-title").className = `verdict ${right ? "" : "bad"}`;
   $("res-beat").textContent = right ? BEATS.right[S.solved - 1] : BEATS.wrong[S.misses - 1];
   const st = STOPS[S.idx];
   $("res-hidden").innerHTML = `Hidden in the riddle: <b>${st.hidden.split("").join(" ")}</b> <span>${st.hiddenNote}</span>`;
-  $("res-next").textContent = over ? "Close the case" : "Next stop";
+  $("res-next").textContent = over ? "Close the case" : S.misses === BITES - 1 ? "Next stop · last bite" : "Next stop";
   // No waiting: the card opens at once. Claude writes the next line live into the
   // quote under the scene; a pre-written line stands in if the call fails.
   const event = right ? "right" : "wrong";
@@ -234,16 +237,17 @@ async function accuse() {
 
 async function next() {
   $("result").hidden = true;
-  if (S.misses >= 3 || S.idx >= 4) return endGame(S.misses < 3);
+  if (S.misses >= BITES || S.idx >= 4) return endGame(S.misses < BITES);
   S.idx++;
   renderStop();
 }
 
 async function endGame(won) {
+  document.body.classList.remove("danger");
   show("end");
   $("end-title").innerHTML = won ? "Case <em>closed</em>." : "The bowl is <em>gone</em>.";
   $("end-img").src = `art/game/${won ? "pierce" : "polly"}.png`;
-  const bites = S.misses ? `${S.misses} bite${S.misses > 1 ? "s" : ""} missing` : "not a crumb missing";
+  const bites = S.misses ? "one bite missing" : "not a crumb missing";
   $("end-text").textContent = !won
     ? `Polly Grafter finishes the last bite over ${STOPS[S.idx].place} and vanishes into the fog. Somewhere, a sourdough starter weeps.`
     : S.solved === STEPS

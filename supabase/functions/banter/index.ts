@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
     const speaker = event === "right" || event === "win" ? "Detective Pierce" : "Polly Grafter";
     const situation = {
       right: `Pierce just solved a riddle at ${place} by picking the ${picked}. Polly started 5 steps ahead; he is now ${5 - solved} step(s) behind her, and the chase ends at her perch on Coit Tower. Pierce speaks.`,
-      wrong: `The detective guessed the ${picked} at ${place}, which was WRONG. Polly takes a bite of the bread bowl (${misses} of 3 bites gone) and taunts him.`,
+      wrong: `The detective guessed the ${picked} at ${place}, which was WRONG. Polly takes a bite of the bread bowl (${misses} of only 2 bites gone; at 2 the bowl is finished and she wins) and taunts him.`,
       win: `Pierce has caught Polly at ${place} and saved the last bread bowl. Pierce delivers his closing line.`,
       lose: `Polly has eaten the whole bread bowl and escaped from ${place} into the fog. Polly delivers her victory line.`,
     }[event as "right" | "wrong" | "win" | "lose"];
