@@ -19,10 +19,10 @@ const STOPS = [
       "Yes, every stolen thing.",
     ],
     objs: [
-      ["fog", "A jar of fog", "Grey, thin, and moving on its own. It keeps trying to get out of the jar."],
-      ["bell", "A ship's bell", "Brass. It rings when the boats come home. It has never eaten anything."],
-      ["loaf", "A sourdough loaf", "Crusty. Things eat it. Never the other way round."],
-      ["paint", "International Orange paint", "It covers the Bridge, certainly. But it never gives it back."],
+      ["fog", "A jar of fog", "Grey and thin, drifting slowly inside the jar. The cork is loose."],
+      ["bell", "A ship's bell", "Brass, green at the edges. Hung where the boats tie up. Its rope is still swinging."],
+      ["loaf", "A sourdough loaf", "A round sourdough loaf, still warm. Someone has been at the crust."],
+      ["paint", "International Orange paint", "International Orange, the Bridge's own color. Lid off. Brush still wet."],
     ],
   },
   {
@@ -36,10 +36,10 @@ const STOPS = [
       "Lifting loaves, I never leave my jar.",
     ],
     objs: [
-      ["starter", "A jar of sourdough starter", "It bubbles. It smells sour. Bakers have kept it alive for generations."],
-      ["flour", "A sack of flour", "Dry and very still. It gets fed to things. It has never been fed."],
-      ["crab", "A Dungeness crab", "Extremely alive. Has a heart, two claws, and opinions."],
-      ["chowder", "A bowl of clam chowder", "Warm, served, and gone by noon. Never kept. Never fed."],
+      ["starter", "A jar of sourdough starter", "A heavy glass jar under a cloth. Something pale and lumpy inside. It smells sour."],
+      ["flour", "A sack of flour", "A burlap sack tied with string. Floury fingerprints on the side."],
+      ["crab", "A Dungeness crab", "A Dungeness crab. Very much alive. Watching you."],
+      ["chowder", "A bowl of clam chowder", "Clam chowder in a wooden bowl, still steaming. Somebody left in a hurry."],
     ],
   },
   {
@@ -52,10 +52,10 @@ const STOPS = [
       "Turn me round by hand to send me home.",
     ],
     objs: [
-      ["cablecar", "A cable car", "Wooden, red and cream. A bell, a grip, and something under the street."],
-      ["ferry", "A ferry", "Ferries run on lines too. They do not, however, climb hills."],
-      ["bike", "A bicycle", "It has a grip and a bell. It also has pedals."],
-      ["bus", "A city bus", "It climbs the hills, yes. Listen closely: something is purring inside."],
+      ["cablecar", "A cable car", "Red and cream, wooden benches, a brass bell. Waiting on the turntable."],
+      ["ferry", "A ferry", "A white ferry at the dock, windows lit. It runs the same route every day."],
+      ["bike", "A bicycle", "A bicycle leaned against a post. A bell on the handlebar, rubber grips."],
+      ["bus", "A city bus", "A city bus idling at the curb. Its sign reads 30 STOCKTON."],
     ],
   },
   {
@@ -69,10 +69,10 @@ const STOPS = [
       "Last at dinner, I tell what's to come.",
     ],
     objs: [
-      ["fortune", "A fortune cookie", "Folded. Crisp. Something is written inside. It knows things."],
-      ["egg", "An egg", "It has a shell. It also has a yolk. That is the whole problem with eggs."],
-      ["dumpling", "A dumpling", "Half-moon, folded, delicious. Steamed."],
-      ["lantern", "A paper lantern", "Paper all the way through. Please do not eat it."],
+      ["fortune", "A fortune cookie", "Golden, folded, crisp. A slip of paper peeks out of the fold."],
+      ["egg", "An egg", "An egg in a bowl. Smooth shell. Very still."],
+      ["dumpling", "A dumpling", "A half-moon dumpling on a bamboo tray. Neatly folded. Delicious."],
+      ["lantern", "A paper lantern", "A red paper lantern, glowing from inside. It sways in the wind."],
     ],
   },
   {
@@ -85,10 +85,10 @@ const STOPS = [
       "Hilltop home where the wild parrots play.",
     ],
     objs: [
-      ["coit", "A tall white tower", "Fluted, round and white, on top of the hill. A gift to the city."],
-      ["pyramid", "A pointed pyramid", "Tall and pale as well. But it ends in a very sharp point."],
-      ["lighthouse", "A lighthouse", "Round, white, watches the ships. And lights their way, every single night."],
-      ["hydrant", "A fire hydrant", "The firemen's friend, no question. Red, short, and nowhere near a hilltop."],
+      ["coit", "A tall white tower", "A tall, round, white tower on top of the hill. Arched windows near the top."],
+      ["pyramid", "A pointed pyramid", "A tall, pale tower downtown. It narrows to a very sharp point."],
+      ["lighthouse", "A lighthouse", "A small white lighthouse out on the water. Round. Facing the ships."],
+      ["hydrant", "A fire hydrant", "A red fire hydrant beside the hilltop path. Short. Freshly painted."],
     ],
   },
 ];
@@ -98,9 +98,11 @@ const SPOTS = {"s1": {"fog": [17, 8, 15, 67], "bell": [34, 17, 7, 24], "loaf": [
 
 const BEATS = {
   right: [
-    "A green feather on the wet boards, still warm. She went inland.",
-    "Sourdough crumbs in the cable slot. Fresh. She's slowing down. Carbs are heavy.",
-    "There. On the lamppost. Masked. Holding the bowl like a crown.",
+    "A green feather on the wet boards, still warm. She's close.",
+    "Crumbs on the cobblestones. Fresh. She's slowing down. Carbs are heavy.",
+    "A flash of green between the rooftops. Close enough to hear her humming.",
+    "Wingbeats overhead. Tired ones. The bowl is heavy, and she is proud.",
+    "There. On the tower rail, holding the bowl like a crown. She sees him.",
   ],
   wrong: [
     "A flutter of green above the rooftops. She takes the first bite.",
@@ -110,8 +112,8 @@ const BEATS = {
 };
 
 const FALLBACK = {
-  right: ["Correct. The bread bowl is one step closer to safety. I will not celebrate.", "Another clue. My whiskers do not lie. They never have.", "Justice, like sourdough, takes time to rise."],
-  wrong: ["Wrong, Detective. The bread bowl and I have an understanding.", "You disappoint me. As does this city's parking.", "Every wrong answer is a crumb on my path to glory."],
+  right: ["The bread bowl is one step closer to safety. I will not celebrate.", "Another clue. My whiskers do not lie. They never have.", "Justice, like sourdough, takes time to rise."],
+  wrong: ["The bread bowl and I have an understanding, Detective.", "You disappoint me. As does this city's parking.", "Every wrong answer is a crumb on my path to glory."],
   win: ["Polly Grafter, you're under arrest. The bread bowl goes back to the people. Somebody bring me a sardine."],
   lose: ["The bowl is empty, Detective. So is your case file. Telegraph Hill sends its regards."],
 };
@@ -159,13 +161,14 @@ function putLine(whoEl, lineEl, box, r, instant = false) {
   }, 18);
 }
 
+const STEPS = 5;  // Polly starts 5 steps ahead; every right answer closes one.
 function renderHud() {
-  const steps = 3 - S.solved;
+  const steps = STEPS - S.solved;
   $("dist").textContent = steps <= 0 ? "Caught" : `${steps} step${steps > 1 ? "s" : ""}`;
   $("bowl").innerHTML = [0, 1, 2].map((i) => `<span class="bite ${i < S.misses ? "gone" : ""}"></span>`).join("");
   document.querySelectorAll(".seg").forEach((s, i) => s.classList.toggle("done", i < S.solved));
-  $("tok-pierce").style.left = `${(S.solved / 3) * 100}%`;
-  $("tok-pierce").classList.toggle("caught", S.solved >= 3);
+  $("tok-pierce").style.left = `${(S.solved / STEPS) * 100}%`;
+  $("tok-pierce").classList.toggle("caught", S.solved >= STEPS);
 }
 
 function renderStop() {
@@ -173,7 +176,7 @@ function renderStop() {
   $("stop").innerHTML = `Stop ${S.idx + 1} of 5 · ${st.place}<span>${st.note}</span>`;
   $("evidence").textContent = `Evidence #${S.idx + 1}`;
   $("rnum").textContent = `Riddle ${S.idx + 1} of 5`;
-  $("rtext").innerHTML = st.riddle.map((l) => `<span class="ac">${l[0]}</span>${l.slice(1)}`).join("<br>");
+  $("rtext").innerHTML = st.riddle.join("<br>");
   $("scene").style.setProperty("--bg", `url(art/game/${st.scene}.png)`);
   // Each clue is painted into the scene; an invisible button sits over it.
   const spots = SPOTS[st.scene];
@@ -206,7 +209,7 @@ async function accuse() {
   document.querySelectorAll(`[data-id="${id}"]`).forEach((el) => el.classList.add(right ? "picked" : "crossed"));
   if (right) S.solved++; else S.misses++;
   renderHud();
-  const over = S.solved >= 3 || S.misses >= 3 || S.idx >= 4;
+  const over = S.misses >= 3 || S.idx >= 4;
 
   $("res-title").textContent = right ? "Correct." : "Wrong.";
   $("res-title").className = `verdict ${right ? "" : "bad"}`;
@@ -214,21 +217,23 @@ async function accuse() {
   const st = STOPS[S.idx];
   $("res-hidden").innerHTML = `Hidden in the riddle: <b>${st.hidden.split("").join(" ")}</b> <span>${st.hiddenNote}</span>`;
   $("res-next").textContent = over ? "Close the case" : "Next stop";
-  // No waiting: the card opens with a pre-written line, and Claude's live line
-  // lands in the speech bubble beside the scene when it's ready.
+  // No waiting: the card opens at once. Claude writes the next line live into the
+  // quote under the scene; a pre-written line stands in if the call fails.
   const event = right ? "right" : "wrong";
-  const quick = prewritten(event);
-  putLine($("res-who"), $("res-line"), $("res-line").parentElement, quick, true);
-  putLine($("who"), $("line"), $("speech"), quick, true);
+  const who = right ? "Detective Pierce" : "Polly Grafter";
+  clearInterval($("line")._t);
+  $("who").textContent = who;
+  $("speech").classList.toggle("bad", !right);
+  $("line").innerHTML = `<span class="thinking">${right ? "Pierce is choosing his" : "Polly is choosing her"} words…</span>`;
   $("result").hidden = false;
   $("res-next").focus();
   const game = S;
-  banter(event, name).then((r) => { if (r.ai && S === game) putLine($("who"), $("line"), $("speech"), r); });
+  banter(event, name).then((r) => { if (S === game) putLine($("who"), $("line"), $("speech"), r); });
 }
 
 async function next() {
   $("result").hidden = true;
-  if (S.solved >= 3 || S.misses >= 3 || S.idx >= 4) return endGame(S.solved >= 3);
+  if (S.misses >= 3 || S.idx >= 4) return endGame(S.misses < 3);
   S.idx++;
   renderStop();
 }
@@ -237,9 +242,12 @@ async function endGame(won) {
   show("end");
   $("end-title").innerHTML = won ? "Case <em>closed</em>." : "The bowl is <em>gone</em>.";
   $("end-img").src = `art/game/${won ? "pierce" : "polly"}.png`;
-  $("end-text").textContent = won
-    ? `Caught at ${STOPS[S.idx].place}. The last bread bowl in San Francisco is safe. Detective Pierce permits himself one (1) sardine.`
-    : "Polly Grafter vanishes into the fog over Telegraph Hill. Somewhere, a sourdough starter weeps.";
+  const bites = S.misses ? `${S.misses} bite${S.misses > 1 ? "s" : ""} missing` : "not a crumb missing";
+  $("end-text").textContent = !won
+    ? `Polly Grafter finishes the last bite over ${STOPS[S.idx].place} and vanishes into the fog. Somewhere, a sourdough starter weeps.`
+    : S.solved === STEPS
+      ? "Five for five. Pierce catches Polly on her own perch atop Coit Tower, the bowl untouched. He permits himself two (2) sardines."
+      : `Caught on her perch atop Coit Tower, ${bites}. The last bread bowl in San Francisco is safe. Detective Pierce permits himself one (1) sardine.`;
   $("end-line").innerHTML = "";
   sb.rpc("finish_case", { p_won: won, p_solved: S.solved }).then(loadLive);
   const r = await banter(won ? "win" : "lose");
@@ -252,7 +260,10 @@ async function loadLive() {
   if (!data) return;
   const won = data.filter((c) => c.won).length, lost = data.length - won;
   $("live-intro").innerHTML = `<b>${won}</b> caught her · <b>${lost}</b> lost the bowl`;
-  $("live-end").innerHTML = `Tonight: <b>${won}</b> detective${won === 1 ? "" : "s"} caught Polly · <b>${lost}</b> lost the bread bowl`;
+  const board = $("live-end");
+  const before = board.textContent;
+  board.innerHTML = `<div class="bo-head">Box office tonight <i>● live</i></div><div class="bo-n"><b>${won}</b><small>caught Polly</small></div><div class="bo-n"><b>${lost}</b><small>lost the bowl</small></div>`;
+  if (before && before !== board.textContent) { board.classList.remove("flash"); void board.offsetWidth; board.classList.add("flash"); }
 }
 
 function start() {

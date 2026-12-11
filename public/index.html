@@ -43,8 +43,8 @@
       <p class="premise">11:47 p.m. Polly Grafter has stolen the last sourdough bread bowl on Fisherman's Wharf. She is flying home to Telegraph Hill.</p>
       <ul class="howto">
         <li><b>5 stops</b><span>Pier 39 to Telegraph Hill. One riddle at each.</span></li>
-        <li><b>3 right</b><span>Each one moves Pierce closer. Three and she's caught.</span></li>
-        <li><b>3 wrong</b><span>Each one costs a bite. Three and the bowl is gone.</span></li>
+        <li><b>Right</b><span>Each one moves Pierce a step closer. Solve 3 of 5 to catch her.</span></li>
+        <li><b>Wrong</b><span>Each one costs a bite. Three and the bowl is gone.</span></li>
       </ul>
       <button class="cta" id="start">Tear here to take the case</button>
       <div class="boxoffice"><span>Box office tonight</span><p class="live" id="live-intro">Counting tickets…</p></div>
@@ -62,7 +62,7 @@
 
   <div class="chase" aria-label="Chase progress">
     <div class="track">
-      <div class="seg"></div><div class="seg"></div><div class="seg"></div>
+      <div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
       <img id="tok-pierce" class="tok" src="art/game/pierce.png" alt="Pierce">
       <img id="tok-polly" class="tok polly" src="art/game/polly.png" alt="Polly">
     </div>
@@ -101,7 +101,6 @@
     <div class="verdict" id="res-title"></div>
     <p class="beat" id="res-beat"></p>
     <p class="hidden-word" id="res-hidden"></p>
-    <div class="quote"><b id="res-who"></b><span id="res-line" class="typing"></span></div>
     <button class="cta" id="res-next">Next stop</button>
   </div>
 </div>
@@ -114,7 +113,7 @@
   <p class="lede" id="end-text"></p>
   <div class="quote big"><b id="end-who"></b><span id="end-line" class="typing"></span></div>
   <button class="cta" id="again">Reopen the case</button>
-  <p class="live" id="live-end"></p>
+  <div class="board" id="live-end" aria-live="polite"></div>
 </section>
 
 <script src="config.js"></script>
