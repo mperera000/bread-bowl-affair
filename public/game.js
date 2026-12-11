@@ -129,8 +129,14 @@ function renderStop() {
   $("rnum").textContent = `Riddle ${S.idx + 1} of 5`;
   $("rtext").innerHTML = st.riddle;
   $("scene").style.setProperty("--bg", `url(art/game/${st.scene}.png)`);
-  $("objs").innerHTML = shuffle(st.objs).map(([id, name]) =>
-    `<button class="obj" data-id="${id}" style="background-image:url(art/game/${id}.png)" aria-label="Examine: ${name}"><span>${name}</span></button>`).join("");
+  // Four hiding spots in the painted scene; which clue sits where is shuffled each play.
+  const spots = matchMedia("(max-width:760px)").matches
+    ? [[28, 34, 40], [73, 42, 38], [30, 74, 40], [72, 80, 36]]
+    : [[14, 62, 19], [37, 74, 16], [63, 60, 18], [86, 72, 17]];
+  $("objs").innerHTML = shuffle(st.objs).map(([id, name], i) => {
+    const [x, y, sz] = spots[i];
+    return `<button class="obj" data-id="${id}" style="--x:${x}%;--y:${y}%;--s:${sz}%;--d:${i * 0.8}s" aria-label="Examine: ${name}"><img src="art/game/${id}.png" alt=""><span>${name}</span></button>`;
+  }).join("");
   renderHud();
 }
 
