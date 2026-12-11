@@ -202,8 +202,8 @@ async function loadLive() {
   const { data } = await sb.from("cases").select("won").gte("created_at", since.toISOString());
   if (!data) return;
   const won = data.filter((c) => c.won).length, lost = data.length - won;
-  const html = `Tonight: <b>${won}</b> detective${won === 1 ? "" : "s"} caught Polly · <b>${lost}</b> lost the bread bowl`;
-  $("live-intro").innerHTML = html; $("live-end").innerHTML = html;
+  $("live-intro").innerHTML = `<b>${won}</b> caught her · <b>${lost}</b> lost the bowl`;
+  $("live-end").innerHTML = `Tonight: <b>${won}</b> detective${won === 1 ? "" : "s"} caught Polly · <b>${lost}</b> lost the bread bowl`;
 }
 
 function start() {

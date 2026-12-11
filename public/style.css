@@ -211,63 +211,75 @@
   .chips button.picked { background:var(--gold); color:var(--navy); }
 }
 
-/* ---------- first page: noir movie poster ---------- */
+/* ---------- first page: noir movie poster on a brick wall ---------- */
 #intro { max-width:1080px; padding:0; text-align:left; }
-.marquee { display:grid; grid-template-columns:minmax(0,560px) minmax(0,360px); gap:44px; justify-content:center; align-items:center; min-height:calc(100vh - 68px); }
-.poster {
-  position:relative; overflow:hidden; background:#0b0f24; color:var(--cream);
-  border:1px solid #e8b44a44; box-shadow:0 0 0 8px #0b0f24, 0 0 0 9px #e8b44a33, 0 40px 90px #000d;
-  transform:rotate(-1.2deg);
-}
-.poster::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:overlay; opacity:.35;
+.wall { position:fixed; inset:0; z-index:-1; background:
+  radial-gradient(ellipse 70% 80% at 50% 45%, #0000 0%, #05081a99 85%),
+  linear-gradient(#05081a22, #05081a77),
+  url(art/game/wall.jpg) center/cover; animation:flicker 7s infinite; }
+@keyframes flicker { 0%, 100% { filter:brightness(1); } 47% { filter:brightness(1); } 48% { filter:brightness(.72); } 49% { filter:brightness(1); } 51% { filter:brightness(.8); } 52% { filter:brightness(1); } }
+.marquee { display:grid; grid-template-columns:minmax(0,430px) minmax(0,350px); gap:56px; justify-content:center; align-items:center; min-height:calc(100vh - 68px); padding:10px 0; }
+
+.poster { position:relative; overflow:hidden; background:#0b0f24; color:var(--cream);
+  box-shadow:0 2px 0 #0006, 0 40px 80px #000e; transform:rotate(-1.5deg); }
+.poster::before { content:""; position:absolute; inset:0; z-index:3; pointer-events:none; /* paper: creases + glue edges */
+  background:linear-gradient(90deg, #0000 49.6%, #ffffff12 50%, #0000 50.4%), linear-gradient(#0000 33%, #ffffff0d 33.3%, #0000 33.6%),
+             radial-gradient(ellipse at 50% 50%, #0000 60%, #00000066 100%); }
+.poster::after { content:""; position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:overlay; opacity:.3;
   background:repeating-radial-gradient(circle at 30% 20%, #fff2 0 1px, transparent 1px 3px); }
-.quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:16px 18px 10px; text-align:center; position:relative; z-index:2; }
-.quotes p { font-size:12.5px; line-height:1.3; color:var(--gold); }
-.quotes p { color:var(--cream); font-style:italic; }
-.quotes p::first-line { color:var(--gold); font-style:normal; letter-spacing:.1em; }
-.quotes i { display:block; font-family:"Cormorant SC", serif; font-style:normal; font-size:12px; color:#f6ead299; margin-top:2px; }
-.faces { position:relative; height:360px; margin-top:-6px; }
-.faces img { position:absolute; top:0; height:100%; width:56%; object-fit:cover; filter:contrast(1.08) saturate(.9); }
-.f-pierce { left:0; object-position:40% 20%; clip-path:polygon(0 0, 100% 0, 78% 100%, 0 100%);
-  -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent); }
-.f-polly { right:0; object-position:50% 15%; clip-path:polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-  -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent); }
-.faces::before { content:""; position:absolute; left:50%; top:0; bottom:20%; width:2px; transform:skewX(-11deg); background:linear-gradient(var(--amber), transparent); box-shadow:0 0 18px var(--amber); z-index:1; }
-.tagline { position:absolute; left:50%; bottom:6px; transform:translateX(-50%); z-index:2; width:100%; text-align:center;
-  font:500 19px/1.2 "Cormorant Garamond", serif; text-shadow:0 2px 10px #000; }
+
+.quotes { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:12px 18px 8px; text-align:center; }
+.quotes p { font:italic 500 18px/1.2 "Cormorant Garamond", serif; color:var(--cream); }
+.stars5 { display:block; font-style:normal; font-size:13px; letter-spacing:.2em; color:var(--gold); margin-bottom:3px; }
+.quotes i { display:block; margin-top:4px; font:500 12px "Cormorant SC", serif; font-style:normal; letter-spacing:.12em; color:#f6ead2a0; }
+
+.art { position:relative; }
+.art img { display:block; width:100%; aspect-ratio:1/1.04; object-fit:cover; object-position:center 0%;
+  -webkit-mask-image:linear-gradient(#000 78%, transparent); mask-image:linear-gradient(#000 78%, transparent); }
+.tagline { position:absolute; left:0; right:0; bottom:4px; text-align:center; font:500 20px/1.2 "Cormorant Garamond", serif; text-shadow:0 2px 12px #000; }
 .tagline em { color:var(--amber); }
-.titleblock { text-align:center; padding:6px 18px 0; position:relative; z-index:2; }
-.titleblock .presents { font-size:13px; }
-.titleblock h1 { font-size:clamp(44px,7vw,72px); margin:4px 0 8px; }
-.billing { font-family:"Cormorant SC", serif; font-size:12px; line-height:1.45; letter-spacing:.06em; text-align:center; color:#f6ead2aa; padding:4px 26px 10px; transform:scaleY(1.15); }
+
+.titleblock { text-align:center; padding:4px 18px 0; }
+.titleblock .presents { font-size:12px; }
+.titleblock h1 { display:flex; flex-direction:column; align-items:center; line-height:.9; margin:6px 0 10px; }
+.titleblock h1 small { font:italic 500 22px "Cormorant Garamond", serif; color:#f6ead2bb; letter-spacing:.04em; }
+.titleblock h1 span { font:700 clamp(44px,6vw,60px)/.95 "Cormorant Garamond", serif; letter-spacing:-.01em; color:var(--cream); }
+.titleblock h1 em { font:italic 600 clamp(36px,5vw,50px)/1 "Cormorant Garamond", serif; color:var(--amber); margin-top:-4px; text-shadow:0 0 30px #ffb85c55; }
+.billing { font:500 12px/1.45 "Cormorant SC", serif; letter-spacing:.06em; text-align:center; color:#f6ead2aa; padding:2px 28px 10px; transform:scaleY(1.15); }
 .billing b { color:var(--cream); font-weight:600; }
-.rating { display:flex; align-items:center; gap:8px; margin:0 18px 16px; padding-top:8px; border-top:1px solid #ffffff1f; font-size:11px; color:#f6ead299; }
+.rating { display:flex; align-items:center; gap:8px; margin:0 20px 16px; padding-top:8px; border-top:1px solid #ffffff1f; font-size:11px; color:#f6ead299; }
 .rating b { border:1.5px solid #f6ead2aa; padding:0 5px; font:700 13px system-ui; color:var(--cream); }
 
-.ticket { position:relative; padding:26px 26px 22px; border-radius:6px; background:var(--cream); color:#1b1a26;
-  box-shadow:0 30px 60px #000a; transform:rotate(1.5deg);
-  -webkit-mask:radial-gradient(circle 12px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat;
-          mask:radial-gradient(circle 12px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat; }
-.admit { font-family:"Cormorant SC", serif; letter-spacing:.3em; font-size:13px; color:#8a2a1c; border-bottom:1.5px dashed #1b1a2655; padding-bottom:10px; margin-bottom:12px; }
+.ticket { position:relative; padding:18px 26px 20px; border-radius:6px; background:#f3e6c8; color:#1b1a26;
+  box-shadow:0 30px 60px #000c; transform:rotate(2deg);
+  background-image:radial-gradient(circle at 20% 10%, #fff8 0, #0000 40%), linear-gradient(#0000, #c9a96e22);
+  -webkit-mask:radial-gradient(circle 13px at 0 96px, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 13px at 100% 96px, #0000 98%, #000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 13px at 0 96px, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 13px at 100% 96px, #0000 98%, #000) right/51% 100% no-repeat; }
+.stub { display:flex; justify-content:space-between; align-items:baseline; }
+.admit { font:700 30px "Cormorant Garamond", serif; letter-spacing:.08em; text-transform:uppercase; color:#8a2a1c; }
+.serial { font:600 14px ui-monospace, Menlo, monospace; color:#8a2a1c; letter-spacing:.08em; }
+.stubinfo { display:flex; justify-content:space-between; font:500 13px "Cormorant SC", serif; letter-spacing:.08em; color:#1b1a26aa; margin-top:4px; }
+.tear { height:0; border-top:2px dashed #1b1a2655; margin:14px -26px 14px; }
 .ticket .premise { font-style:italic; font-size:17px; line-height:1.45; }
-.howto { list-style:none; padding:0; margin:14px 0 20px; }
-.howto li { display:grid; grid-template-columns:72px 1fr; gap:10px; align-items:baseline; padding:8px 0; border-bottom:1px solid #1b1a261f; }
+.howto { list-style:none; padding:0; margin:12px 0 18px; }
+.howto li { display:grid; grid-template-columns:72px 1fr; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid #1b1a261f; }
 .howto b { font:700 20px "Cormorant Garamond", serif; color:#8a2a1c; }
 .howto span { font-size:15px; line-height:1.35; }
-.ticket .cta { width:100%; background:#1b1a26; color:var(--amber); box-shadow:none; }
+.ticket .cta { width:100%; background:#1b1a26; color:var(--amber); box-shadow:none; font-size:19px; }
 .ticket .cta:hover, .ticket .cta:focus-visible { background:#8a2a1c; color:var(--cream); box-shadow:none; }
-.ticket .live { color:#1b1a26aa; text-align:center; }
-.ticket .live b { color:#8a2a1c; }
+.boxoffice { margin-top:16px; padding:10px 12px; border:1.5px solid #1b1a2633; text-align:center; }
+.boxoffice span { display:block; font:600 12px "Cormorant SC", serif; letter-spacing:.25em; color:#8a2a1c; }
+.ticket .live { margin:4px 0 0; color:#1b1a26; font-style:normal; font-size:16px; }
+.ticket .live b { color:#8a2a1c; font-size:20px; }
 
-@media (max-width:860px) {
-  .marquee { grid-template-columns:1fr; gap:28px; min-height:0; padding:28px 4px 10px; }
-  .poster, .ticket { transform:none; }
-  .faces { height:300px; }
-  .quotes p { font-size:11px; }
-  .billing { font-size:11px; padding:4px 14px 10px; }
-}
 .sticky-cta { display:none; }
 @media (max-width:860px) {
+  .marquee { grid-template-columns:1fr; gap:30px; min-height:0; padding:24px 6px 10px; }
+  .poster { transform:rotate(-.8deg); }
+  .ticket { transform:rotate(.8deg); }
+  .quotes p { font-size:15px; }
+  .billing { font-size:11px; padding:2px 14px 10px; }
   .sticky-cta { display:block; position:fixed; left:16px; right:16px; bottom:14px; z-index:4; box-shadow:0 10px 30px #000c, 0 0 30px #ffb85c55; }
   #intro { padding-bottom:70px; }
 }
+@media (prefers-reduced-motion: reduce) { .wall { animation:none; } }
