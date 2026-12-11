@@ -210,3 +210,64 @@
   .chips button.crossed { opacity:.35; text-decoration:line-through; pointer-events:none; }
   .chips button.picked { background:var(--gold); color:var(--navy); }
 }
+
+/* ---------- first page: noir movie poster ---------- */
+#intro { max-width:1080px; padding:0; text-align:left; }
+.marquee { display:grid; grid-template-columns:minmax(0,560px) minmax(0,360px); gap:44px; justify-content:center; align-items:center; min-height:calc(100vh - 68px); }
+.poster {
+  position:relative; overflow:hidden; background:#0b0f24; color:var(--cream);
+  border:1px solid #e8b44a44; box-shadow:0 0 0 8px #0b0f24, 0 0 0 9px #e8b44a33, 0 40px 90px #000d;
+  transform:rotate(-1.2deg);
+}
+.poster::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:overlay; opacity:.35;
+  background:repeating-radial-gradient(circle at 30% 20%, #fff2 0 1px, transparent 1px 3px); }
+.quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:16px 18px 10px; text-align:center; position:relative; z-index:2; }
+.quotes p { font-size:12.5px; line-height:1.3; color:var(--gold); }
+.quotes p { color:var(--cream); font-style:italic; }
+.quotes p::first-line { color:var(--gold); font-style:normal; letter-spacing:.1em; }
+.quotes i { display:block; font-family:"Cormorant SC", serif; font-style:normal; font-size:12px; color:#f6ead299; margin-top:2px; }
+.faces { position:relative; height:360px; margin-top:-6px; }
+.faces img { position:absolute; top:0; height:100%; width:56%; object-fit:cover; filter:contrast(1.08) saturate(.9); }
+.f-pierce { left:0; object-position:40% 20%; clip-path:polygon(0 0, 100% 0, 78% 100%, 0 100%);
+  -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent); }
+.f-polly { right:0; object-position:50% 15%; clip-path:polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  -webkit-mask-image:linear-gradient(#000 70%, transparent); mask-image:linear-gradient(#000 70%, transparent); }
+.faces::before { content:""; position:absolute; left:50%; top:0; bottom:20%; width:2px; transform:skewX(-11deg); background:linear-gradient(var(--amber), transparent); box-shadow:0 0 18px var(--amber); z-index:1; }
+.tagline { position:absolute; left:50%; bottom:6px; transform:translateX(-50%); z-index:2; width:100%; text-align:center;
+  font:500 19px/1.2 "Cormorant Garamond", serif; text-shadow:0 2px 10px #000; }
+.tagline em { color:var(--amber); }
+.titleblock { text-align:center; padding:6px 18px 0; position:relative; z-index:2; }
+.titleblock .presents { font-size:13px; }
+.titleblock h1 { font-size:clamp(44px,7vw,72px); margin:4px 0 8px; }
+.billing { font-family:"Cormorant SC", serif; font-size:12px; line-height:1.45; letter-spacing:.06em; text-align:center; color:#f6ead2aa; padding:4px 26px 10px; transform:scaleY(1.15); }
+.billing b { color:var(--cream); font-weight:600; }
+.rating { display:flex; align-items:center; gap:8px; margin:0 18px 16px; padding-top:8px; border-top:1px solid #ffffff1f; font-size:11px; color:#f6ead299; }
+.rating b { border:1.5px solid #f6ead2aa; padding:0 5px; font:700 13px system-ui; color:var(--cream); }
+
+.ticket { position:relative; padding:26px 26px 22px; border-radius:6px; background:var(--cream); color:#1b1a26;
+  box-shadow:0 30px 60px #000a; transform:rotate(1.5deg);
+  -webkit-mask:radial-gradient(circle 12px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle 12px at 0 50%, #0000 98%, #000) left/51% 100% no-repeat, radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) right/51% 100% no-repeat; }
+.admit { font-family:"Cormorant SC", serif; letter-spacing:.3em; font-size:13px; color:#8a2a1c; border-bottom:1.5px dashed #1b1a2655; padding-bottom:10px; margin-bottom:12px; }
+.ticket .premise { font-style:italic; font-size:17px; line-height:1.45; }
+.howto { list-style:none; padding:0; margin:14px 0 20px; }
+.howto li { display:grid; grid-template-columns:72px 1fr; gap:10px; align-items:baseline; padding:8px 0; border-bottom:1px solid #1b1a261f; }
+.howto b { font:700 20px "Cormorant Garamond", serif; color:#8a2a1c; }
+.howto span { font-size:15px; line-height:1.35; }
+.ticket .cta { width:100%; background:#1b1a26; color:var(--amber); box-shadow:none; }
+.ticket .cta:hover, .ticket .cta:focus-visible { background:#8a2a1c; color:var(--cream); box-shadow:none; }
+.ticket .live { color:#1b1a26aa; text-align:center; }
+.ticket .live b { color:#8a2a1c; }
+
+@media (max-width:860px) {
+  .marquee { grid-template-columns:1fr; gap:28px; min-height:0; padding:28px 4px 10px; }
+  .poster, .ticket { transform:none; }
+  .faces { height:300px; }
+  .quotes p { font-size:11px; }
+  .billing { font-size:11px; padding:4px 14px 10px; }
+}
+.sticky-cta { display:none; }
+@media (max-width:860px) {
+  .sticky-cta { display:block; position:fixed; left:16px; right:16px; bottom:14px; z-index:4; box-shadow:0 10px 30px #000c, 0 0 30px #ffb85c55; }
+  #intro { padding-bottom:70px; }
+}

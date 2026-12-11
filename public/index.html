@@ -12,23 +12,41 @@
 <body>
 <div class="stars"></div><div class="rain"></div>
 
-<!-- INTRO -->
+<!-- INTRO: a noir movie poster -->
 <section id="intro" class="screen on">
-  <div class="presents">A Detective Pierce Mystery</div>
-  <h1>The <em>Bread Bowl</em> Affair</h1>
-  <p class="lede">San Francisco, 11:47 p.m. One sourdough bread bowl remains on Fisherman's Wharf. Polly Grafter, mastermind of Telegraph Hill, has taken it. She is flying home.</p>
-  <div class="duo">
-    <figure><img src="art/game/pierce.png" alt="Detective Pierce, a grave sea lion in a fedora holding a lantern"><figcaption><b>Detective Pierce</b><span>Sea lion of Pier 39. Has not slept since 1989.</span></figcaption></figure>
-    <figure class="villain"><img src="art/game/polly.png" alt="Polly Grafter, a masked green parrot on a lamppost"><figcaption><b>Polly Grafter</b><span>Bandit of Telegraph Hill. Carbs are temporary. Legacy is forever.</span></figcaption></figure>
+  <div class="marquee">
+    <article class="poster" aria-label="Movie poster: The Bread Bowl Affair">
+      <div class="quotes">
+        <p>★★★★★<br>"I wept into my chowder."<i>A Seagull</i></p>
+        <p>★★★★<br>"Gripping. Crusty."<i>The Sourdough Times</i></p>
+        <p>★★★★★<br>"Arf."<i>Pier 39 Weekly</i></p>
+      </div>
+      <div class="faces">
+        <img class="f-pierce" src="art/game/pierce.png" alt="Detective Pierce, a grave sea lion in a fedora">
+        <img class="f-polly" src="art/game/polly.png" alt="Polly Grafter, a masked green parrot">
+        <div class="tagline">One bread bowl.<br>Two legends.<br><em>Zero carbs to spare.</em></div>
+      </div>
+      <div class="titleblock">
+        <div class="presents">A Detective Pierce Mystery</div>
+        <h1>The <em>Bread Bowl</em> Affair</h1>
+      </div>
+      <p class="billing">Starring <b>Detective Pierce</b> as himself · <b>Polly Grafter</b> as the mastermind · and <b>Karl the Fog</b> as the fog. Original score by a foghorn. Filmed on location in San Francisco. No sea lions were harmed. One bread bowl was.</p>
+      <div class="rating"><b>PG</b><span>Rated PG for mild carb violence and intense staring</span></div>
+    </article>
+
+    <aside class="ticket" aria-label="How to play">
+      <div class="admit">Admit one · Tonight only</div>
+      <p class="premise">11:47 p.m. Polly Grafter has stolen the last sourdough bread bowl on Fisherman's Wharf. She is flying home to Telegraph Hill.</p>
+      <ul class="howto">
+        <li><b>5 stops</b><span>Pier 39 to Telegraph Hill. One riddle at each.</span></li>
+        <li><b>3 right</b><span>Each one moves Pierce closer. Three and she's caught.</span></li>
+        <li><b>3 wrong</b><span>Each one costs a bite. Three and the bowl is gone.</span></li>
+      </ul>
+      <button class="cta" id="start">Take the case</button>
+      <p class="live" id="live-intro"></p>
+    </aside>
   </div>
-  <ol class="rules">
-    <li>Follow Polly across <b>5 stops</b>, Pier 39 to Telegraph Hill.</li>
-    <li>At each stop, read the riddle, examine the clues, and <b>accuse one</b>.</li>
-    <li>Each right answer brings Pierce <b>one step closer</b>. 3 steps and she's caught.</li>
-    <li>Each wrong answer, Polly takes <b>a bite</b>. 3 bites and the bread bowl is gone.</li>
-  </ol>
-  <button class="cta" id="start">Take the case</button>
-  <p class="live" id="live-intro"></p>
+  <button class="cta sticky-cta" id="start-m">Take the case</button>
 </section>
 
 <!-- GAME -->

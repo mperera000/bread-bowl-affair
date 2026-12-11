@@ -216,6 +216,7 @@ function start() {
 }
 
 $("start").onclick = start;
+$("start-m").onclick = start;
 $("again").onclick = start;
 $("chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openExamine(b.dataset.id); });
 $("objs").addEventListener("click", (e) => { const b = e.target.closest(".obj"); if (b) openExamine(b.dataset.id); });
