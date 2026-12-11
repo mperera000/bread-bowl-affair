@@ -19,7 +19,7 @@ const STOPS = [
       "Nothing that I take stays taken.",
     ],
     objs: [
-      ["fog", "A jar of fog", "Grey and thin, drifting slowly inside the jar. The cork is loose."],
+      ["fog", "A bottle of fog", "Grey and thin, drifting inside the bottle. A wisp is slipping out past the cork."],
       ["bell", "A ship's bell", "Brass, green at the edges. Hung where the boats tie up. Its rope is still swinging."],
       ["loaf", "A sourdough loaf", "A round sourdough loaf, still warm. Someone has been at the crust."],
       ["paint", "International Orange paint", "International Orange, the Bridge's own color. Lid off. Brush still wet."],
@@ -72,7 +72,7 @@ const STOPS = [
       ["fortune", "A fortune cookie", "Golden, folded, crisp. A slip of paper peeks out of the fold."],
       ["egg", "An egg", "An egg in a bowl. Smooth shell. Very still."],
       ["dumpling", "A dumpling", "A half-moon dumpling on a bamboo tray. Neatly folded. Delicious."],
-      ["lantern", "A paper lantern", "A red paper lantern, glowing from inside. It sways in the wind."],
+      ["lantern", "A paper lantern", "A paper lantern, glowing from inside. It sways in the wind."],
     ],
   },
   {
@@ -94,7 +94,7 @@ const STOPS = [
 ];
 
 // Where each clue is painted in its scene: [left%, top%, width%, height%].
-const SPOTS = {"s1": {"fog": [17, 8, 15, 67], "bell": [34, 17, 7, 24], "loaf": [47, 50, 13, 32], "paint": [77, 60, 20, 22]}, "s2": {"starter": [12, 8, 24, 83], "flour": [36, 46, 25, 38], "crab": [60, 54, 11, 28], "chowder": [72, 56, 24, 30]}, "s3": {"cablecar": [5, 51, 26, 34], "bus": [43, 59, 14, 18], "ferry": [72, 40, 18, 15], "bike": [74, 60, 17, 30]}, "s4": {"fortune": [16, 59, 16, 32], "egg": [37, 69, 23, 22], "dumpling": [65, 63, 30, 27], "lantern": [63, 1, 17, 36]}, "s5": {"coit": [10, 20, 8, 40], "pyramid": [30, 22, 9, 44], "lighthouse": [72, 46, 9, 16], "hydrant": [87, 62, 11, 35]}};
+const SPOTS = {"s1": {"fog": [11, 8, 14, 74], "bell": [36, 27, 9, 20], "loaf": [38, 54, 25, 34], "paint": [63, 52, 17, 42]}, "s2": {"starter": [19, 43, 13, 28], "flour": [33, 69, 12, 17], "crab": [46, 57, 17, 30], "chowder": [70, 70, 23, 20]}, "s3": {"cablecar": [4, 46, 28, 38], "bus": [35, 64, 10, 16], "ferry": [52, 43, 16, 12], "bike": [65, 56, 31, 40]}, "s4": {"fortune": [0, 56, 24, 29], "egg": [42, 53, 14, 18], "dumpling": [70, 57, 29, 34], "lantern": [76, 9, 19, 41]}, "s5": {"coit": [10, 20, 8, 40], "pyramid": [30, 22, 9, 44], "lighthouse": [72, 46, 9, 16], "hydrant": [87, 62, 11, 35]}};
 
 const BEATS = {
   right: [
