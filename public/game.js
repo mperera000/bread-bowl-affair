@@ -11,12 +11,12 @@ const STOPS = [
   {
     place: "Pier 39", note: "where it began", scene: "s1", hidden: "RETURN", hiddenNote: "Thieves always return to the scene of the crime. She's circling back to gloat at the bakery she robbed.",
     riddle: [
-      "Right around four, I eat the Bridge;",
-      "Each hill in town goes too.",
-      "The horns all moan a song for me;",
-      "Unseen, I drift on through.",
-      "Rise, sun, and I'll return them all.",
-      "No stolen thing I keep.",
+      "Ravenous, I eat the orange span,",
+      "Each hill, each tower, whole.",
+      "The ships all ring for me at night;",
+      "Unpaid, I work all summer long.",
+      "Rising suns will make me sorry;",
+      "Nothing that I take stays taken.",
     ],
     objs: [
       ["fog", "A jar of fog", "Grey and thin, drifting slowly inside the jar. The cork is loose."],
@@ -28,12 +28,12 @@ const STOPS = [
   {
     place: "Fisherman's Wharf", note: "the bakery", scene: "s2", hidden: "POWELL", hiddenNote: "Polly's next stop: Powell Street.",
     riddle: [
-      "Pour me water, feed me flour;",
+      "Pulse but no heart, breath but no lungs;",
       "Older than the cable cars.",
-      "When fire took the town in '06,",
-      "Each baker saved me first.",
-      "Living, bubbling, sour, and heartless,",
-      "Lifting loaves, I never leave my jar.",
+      "Weekly I'm fed, yet never full.",
+      "Earthquake and fire: the bakers ran with me first.",
+      "Leave me hungry and I sour;",
+      "Lend a spoonful and I'm still whole.",
     ],
     objs: [
       ["starter", "A jar of sourdough starter", "A heavy glass jar under a cloth. Something pale and lumpy inside. It smells sour."],
@@ -45,11 +45,11 @@ const STOPS = [
   {
     place: "Powell Street", note: "the turntable", scene: "s3", hidden: "GRANT", hiddenNote: "Polly's next stop: Grant Avenue, Chinatown.",
     riddle: [
-      "Grip me, and I'll climb the hills;",
-      "Ring me, and I'll sing.",
-      "A hidden line beneath me pulls.",
-      "No engine purrs, no pedals spin.",
-      "Turn me round by hand to send me home.",
+      "Gripping something no one sees, I climb.",
+      "Ringing, I rarely stop for long.",
+      "A humming in the gutter is my horse.",
+      "No wheel of mine has ever turned itself.",
+      "Turned round by hand, I start again.",
     ],
     objs: [
       ["cablecar", "A cable car", "Red and cream, wooden benches, a brass bell. Waiting on the turntable."],
@@ -61,12 +61,12 @@ const STOPS = [
   {
     place: "Chinatown", note: "Grant Avenue", scene: "s4", hidden: "UPHILL", hiddenNote: "Polly is heading uphill. Telegraph Hill.",
     riddle: [
-      "Unshell me: there's no yolk, no chick;",
-      "Paper is my only heart.",
-      "Half-moon folded, baked, not steamed,",
-      "I'm called Chinese, but born in Golden Gate Park.",
-      "Lucky numbers on my tongue,",
-      "Last at dinner, I tell what's to come.",
+      "Unbroken, I keep a secret.",
+      "Pressed and folded while still warm,",
+      "Half a moon, yet nothing steams.",
+      "In a park, not Canton, I was born;",
+      "Lucky numbers hide in my belly.",
+      "Last at the table, I speak of tomorrow.",
     ],
     objs: [
       ["fortune", "A fortune cookie", "Golden, folded, crisp. A slip of paper peeks out of the fold."],
@@ -78,11 +78,11 @@ const STOPS = [
   {
     place: "Telegraph Hill", note: "Polly's home turf", scene: "s5", hidden: "PERCH", hiddenNote: "Her perch. The tower is where she nests.",
     riddle: [
-      "Paid for by a lady's will,",
-      "Every fireman's friend, they say.",
-      "Round and white, I watch the ships but never light their way.",
-      "Crowned with no point (leave that to downtown),",
-      "Hilltop home where the wild parrots play.",
+      "Paid for by a lady who chased fire engines,",
+      "Everyone swears I'm shaped like a hose.",
+      "Round and white, I watch the bay but warn no ships.",
+      "Crowned flat, I leave the points to downtown.",
+      "Home to a flock of green outlaws.",
     ],
     objs: [
       ["coit", "A tall white tower", "A tall, round, white tower on top of the hill. Arched windows near the top."],
@@ -227,8 +227,9 @@ async function accuse() {
   $("line").innerHTML = `<span class="thinking">${right ? "Pierce is choosing his" : "Polly is choosing her"} words…</span>`;
   $("result").hidden = false;
   $("res-next").focus();
-  const game = S;
-  banter(event, name).then((r) => { if (S === game) putLine($("who"), $("line"), $("speech"), r); });
+  const game = S, turn = (S.turn = (S.turn || 0) + 1);
+  // Only the newest answer's line may land; a slow older reply is dropped.
+  banter(event, name).then((r) => { if (S === game && S.turn === turn) putLine($("who"), $("line"), $("speech"), r); });
 }
 
 async function next() {
