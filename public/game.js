@@ -5,55 +5,90 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const { SUPABASE_URL, SUPABASE_ANON_KEY } = window.CONFIG;
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// Each riddle: every line fits the answer, each wrong clue fits at least one line and breaks another.
+// Hidden layer: the first letters of the lines spell where Polly flies next.
 const STOPS = [
   {
-    place: "Pier 39", note: "where it began", scene: "s1",
-    riddle: "I climb the Bridge but pay no toll;<br>I swallow towers, spire and pole.<br>No feet, yet through the Gate I creep;<br>the horns all moan, the sailors weep.",
+    place: "Pier 39", note: "where it began", scene: "s1", hidden: "BAKERY", hiddenNote: "Polly's next stop: the bakery on the Wharf.",
+    riddle: [
+      "By four o'clock I've eaten the Bridge",
+      "And every hill in town.",
+      "Keep moaning, horns: you sing to me",
+      "Each night I settle down.",
+      "Rise, sun, and I'll return them all,",
+      "Yes, every stolen thing.",
+    ],
     objs: [
-      ["fog", "A jar of fog", "Grey, thin, and moving on its own. It keeps trying to get out. It was not here five minutes ago."],
-      ["bell", "A ship's bell", "Brass. Rings when the boats come home. It does not climb anything."],
-      ["loaf", "A sourdough loaf", "Crusty. Innocent. Probably."],
-      ["paint", "International Orange paint", "The Bridge's own color. Paint goes on towers. It does not swallow them."],
+      ["fog", "A jar of fog", "Grey, thin, and moving on its own. It keeps trying to get out of the jar."],
+      ["bell", "A ship's bell", "Brass. It rings when the boats come home. It has never eaten anything."],
+      ["loaf", "A sourdough loaf", "Crusty. Things eat it. Never the other way round."],
+      ["paint", "International Orange paint", "It covers the Bridge, certainly. But it never gives it back."],
     ],
   },
   {
-    place: "Fisherman's Wharf", note: "the bakery", scene: "s2",
-    riddle: "I'm older than the cable line;<br>they've fed me flour since forty-nine.<br>I have no heart, and yet I live;<br>I rise for every loaf I give.",
+    place: "Fisherman's Wharf", note: "the bakery", scene: "s2", hidden: "POWELL", hiddenNote: "Polly's next stop: Powell Street.",
+    riddle: [
+      "Pour me water, feed me flour;",
+      "Older than the cable cars.",
+      "When fire took the town in '06,",
+      "Each baker saved me first.",
+      "Living, bubbling, sour, and heartless,",
+      "Lifting loaves, I never leave my jar.",
+    ],
     objs: [
-      ["starter", "A jar of sourdough starter", "It bubbles. It breathes. It has outlived every baker who fed it."],
-      ["flour", "A sack of flour", "Dry, white, and very still. Flour has never risen on its own."],
-      ["crab", "A Dungeness crab", "Alive, certainly. Fed flour? Never. Rises? Only to pinch."],
-      ["chowder", "A bowl of clam chowder", "Beloved. Steaming. Fed flour? No. Rises? Only the steam."],
+      ["starter", "A jar of sourdough starter", "It bubbles. It smells sour. Bakers have kept it alive for generations."],
+      ["flour", "A sack of flour", "Dry and very still. It gets fed to things. It has never been fed."],
+      ["crab", "A Dungeness crab", "Extremely alive. Has a heart, two claws, and opinions."],
+      ["chowder", "A bowl of clam chowder", "Warm, served, and gone by noon. Never kept. Never fed."],
     ],
   },
   {
-    place: "Powell Street", note: "the turntable", scene: "s3",
-    riddle: "No engine purrs inside my chest;<br>a rope beneath the street does the rest.<br>I clang where others honk and beep,<br>and climb the hills too proud and steep.",
+    place: "Powell Street", note: "the turntable", scene: "s3", hidden: "GRANT", hiddenNote: "Polly's next stop: Grant Avenue, Chinatown.",
+    riddle: [
+      "Grip me, and I'll climb the hills;",
+      "Ring me, and I'll sing.",
+      "A hidden line beneath me pulls.",
+      "No engine purrs, no pedals spin.",
+      "Turn me round by hand to send me home.",
+    ],
     objs: [
-      ["cablecar", "A cable car", "Wooden, red and cream. Rings a bell. Grips something under the street."],
-      ["ferry", "A ferry", "It floats. San Francisco's hills are notably un-floatable."],
-      ["bike", "A bicycle", "Rings, yes. But who pedals it up Nob Hill? No one. No one ever has."],
-      ["bus", "A city bus", "It has an engine. It honks. It has never once been proud."],
+      ["cablecar", "A cable car", "Wooden, red and cream. A bell, a grip, and something under the street."],
+      ["ferry", "A ferry", "Ferries run on lines too. They do not, however, climb hills."],
+      ["bike", "A bicycle", "It has a grip and a bell. It also has pedals."],
+      ["bus", "A city bus", "It climbs the hills, yes. Listen closely: something is purring inside."],
     ],
   },
   {
-    place: "Chinatown", note: "Grant Avenue", scene: "s4",
-    riddle: "Crack my shell, you'll find no yolk,<br>just words of fate, a little joke.<br>Born in this city, folded tight,<br>I tell your future after a bite.",
+    place: "Chinatown", note: "Grant Avenue", scene: "s4", hidden: "UPHILL", hiddenNote: "Polly is heading uphill. Telegraph Hill.",
+    riddle: [
+      "Unshell me: there's no yolk, no chick;",
+      "Paper is my only heart.",
+      "Half-moon folded, baked, not steamed,",
+      "I'm called Chinese, but born in Golden Gate Park.",
+      "Lucky numbers on my tongue,",
+      "Last at dinner, I tell what's to come.",
+    ],
     objs: [
       ["fortune", "A fortune cookie", "Folded. Crisp. Something is written inside. It knows things."],
-      ["egg", "An egg", "Crack it and there is a yolk. That is the whole problem with eggs."],
-      ["dumpling", "A dumpling", "Folded, yes. But it predicts nothing. Except lunch."],
-      ["lantern", "A paper lantern", "Paper and light. No shell. Not edible. Do not bite it."],
+      ["egg", "An egg", "It has a shell. It also has a yolk. That is the whole problem with eggs."],
+      ["dumpling", "A dumpling", "Half-moon, folded, delicious. Steamed."],
+      ["lantern", "A paper lantern", "Paper all the way through. Please do not eat it."],
     ],
   },
   {
-    place: "Telegraph Hill", note: "Polly's home turf", scene: "s5",
-    riddle: "A lady loved the firemen's call,<br>and left her gold to build me tall.<br>Some say I'm shaped like a hose's spout;<br>the wild green parrots fly about.",
+    place: "Telegraph Hill", note: "Polly's home turf", scene: "s5", hidden: "PERCH", hiddenNote: "Her perch. The tower is where she nests.",
+    riddle: [
+      "Paid for by a lady's will,",
+      "Every fireman's friend, they say.",
+      "Round and white, I watch the ships but never light their way.",
+      "Crowned with no point (leave that to downtown),",
+      "Hilltop home where the wild parrots play.",
+    ],
     objs: [
-      ["coit", "A tall white tower", "Fluted, round, and white. A gift to the city. Parrots nest below it."],
-      ["pyramid", "A pointed pyramid", "Tall, yes. Shaped like a hose? Only if the hose was a very sharp pencil."],
-      ["lighthouse", "A lighthouse", "Built for ships, not firemen. And it lives on an island."],
-      ["hydrant", "A fire hydrant", "The firemen's friend. But nobody ever called a hydrant tall."],
+      ["coit", "A tall white tower", "Fluted, round and white, on top of the hill. A gift to the city."],
+      ["pyramid", "A pointed pyramid", "Tall and pale as well. But it ends in a very sharp point."],
+      ["lighthouse", "A lighthouse", "Round, white, watches the ships. And lights their way, every single night."],
+      ["hydrant", "A fire hydrant", "The firemen's friend, no question. Red, short, and nowhere near a hilltop."],
     ],
   },
 ];
@@ -138,7 +173,7 @@ function renderStop() {
   $("stop").innerHTML = `Stop ${S.idx + 1} of 5 · ${st.place}<span>${st.note}</span>`;
   $("evidence").textContent = `Evidence #${S.idx + 1}`;
   $("rnum").textContent = `Riddle ${S.idx + 1} of 5`;
-  $("rtext").innerHTML = st.riddle;
+  $("rtext").innerHTML = st.riddle.map((l) => `<span class="ac">${l[0]}</span>${l.slice(1)}`).join("<br>");
   $("scene").style.setProperty("--bg", `url(art/game/${st.scene}.png)`);
   // Each clue is painted into the scene; an invisible button sits over it.
   const spots = SPOTS[st.scene];
@@ -176,6 +211,8 @@ async function accuse() {
   $("res-title").textContent = right ? "Correct." : "Wrong.";
   $("res-title").className = `verdict ${right ? "" : "bad"}`;
   $("res-beat").textContent = right ? BEATS.right[S.solved - 1] : BEATS.wrong[S.misses - 1];
+  const st = STOPS[S.idx];
+  $("res-hidden").innerHTML = `Hidden in the riddle: <b>${st.hidden.split("").join(" ")}</b> <span>${st.hiddenNote}</span>`;
   $("res-next").textContent = over ? "Close the case" : "Next stop";
   // No waiting: the card opens with a pre-written line, and Claude's live line
   // lands in the speech bubble beside the scene when it's ready.

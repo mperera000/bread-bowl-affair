@@ -325,3 +325,14 @@
   #game .chips button { font-size:16px; padding:9px 12px; }
   #game .chips button::after { display:none; }
 }
+
+/* hidden word in the riddle's first letters */
+.riddle .ac { color:var(--gold); font-weight:600; }
+.riddle .hint em { color:var(--gold); }
+.hidden-word { margin:-4px auto 14px; padding:8px 12px; border:1px dashed #e8b44a66; border-radius:10px; font-size:14px; }
+.hidden-word b { font:600 20px "Cormorant Garamond", serif; letter-spacing:.12em; color:var(--amber); }
+.hidden-word span { display:block; font-style:italic; opacity:.85; }
+
+/* no rain while playing: it fights with the painted scenes */
+#game.on ~ * .rain, body:has(#game.on) .rain, body:has(#end.on) .rain { display:none; }
+.rain { opacity:.07; }
