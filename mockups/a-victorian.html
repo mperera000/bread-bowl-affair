@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A · The Case File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#141110; --cream:#ece3cf; --cream-2:#d9cdb3; --red:#5e1212; --red-2:#7a1a17; --gold:#b89a5a; }
+  * { box-sizing:border-box; margin:0; }
+  body {
+    min-height:100vh; color:var(--ink); font-family:"IM Fell English", Georgia, serif;
+    background:
+      conic-gradient(from 45deg, #1b1714 25%, #d8ccb2 0 50%, #1b1714 0 75%, #d8ccb2 0) 0 0 / 88px 88px;
+    padding:28px 16px 40px;
+  }
+  .board {
+    max-width:1100px; margin:0 auto; background:var(--red); border:3px solid var(--cream);
+    outline:10px solid var(--ink); box-shadow:0 0 0 13px var(--cream), 0 30px 80px #000c;
+    padding:26px 28px 30px; position:relative;
+  }
+  header { text-align:center; color:var(--cream); margin-bottom:18px; }
+  .eyebrow { font-family:"IM Fell English SC", serif; letter-spacing:.3em; font-size:13px; color:var(--gold); }
+  h1 { font-family:"IM Fell English SC", serif; font-weight:400; font-size:clamp(26px,4.2vw,46px); letter-spacing:.04em; line-height:1.05; margin:6px 0 4px; }
+  .crime { font-style:italic; font-size:17px; color:var(--cream-2); }
+  .rule { height:14px; margin:14px auto 0; max-width:520px; background:
+    radial-gradient(circle, var(--cream) 3px, transparent 3.5px) center/14px 14px no-repeat,
+    linear-gradient(var(--cream),var(--cream)) center/100% 1px no-repeat; }
+
+  .stage { display:grid; grid-template-columns:200px 1fr 200px; gap:22px; align-items:center; }
+  .portrait { text-align:center; color:var(--cream); }
+  .oval {
+    width:180px; height:236px; margin:0 auto; border-radius:50%; overflow:hidden; position:relative;
+    border:6px double var(--cream); outline:3px solid var(--ink); outline-offset:3px;
+    box-shadow:0 0 0 9px var(--cream), inset 0 0 30px #0008; background:var(--red-2);
+  }
+  .oval img { width:100%; height:100%; object-fit:cover; object-position:center 30%; transform:scale(1.18); }
+  .crown { width:64px; height:18px; margin:0 auto -4px; background:var(--cream); clip-path:polygon(0 100%,8% 20%,25% 70%,50% 0,75% 70%,92% 20%,100% 100%); position:relative; z-index:1; }
+  .name { font-family:"IM Fell English SC", serif; font-size:19px; margin-top:16px; }
+  .role { font-style:italic; font-size:14px; color:var(--cream-2); }
+
+  .riddle {
+    background:var(--cream); padding:22px 26px 20px; position:relative; text-align:center;
+    border:1px solid var(--ink); box-shadow:inset 0 0 0 6px var(--cream), inset 0 0 0 7px var(--ink), 0 10px 24px #0007;
+  }
+  .riddle .num { font-family:"IM Fell English SC", serif; letter-spacing:.25em; font-size:13px; color:var(--red); }
+  .riddle p { font-size:clamp(17px,1.9vw,21px); line-height:1.5; margin-top:10px; }
+  .riddle .hint { font-style:italic; font-size:14px; color:#5a4a3a; margin-top:10px; }
+
+  .meters { display:flex; justify-content:space-between; align-items:center; color:var(--cream); margin:22px 4px 10px; font-family:"IM Fell English SC", serif; letter-spacing:.08em; }
+  #tries { display:inline-flex; gap:8px; margin-left:10px; vertical-align:middle; }
+  .pip { width:18px; height:18px; border-radius:50%; border:2px solid var(--cream); background:var(--cream); box-shadow:inset 0 0 0 3px var(--red); }
+  .pip.used { background:transparent; opacity:.45; }
+  #solved { font-size:22px; }
+
+  .scene {
+    position:relative; border:2px solid var(--cream); outline:6px solid var(--ink);
+    background:url("../public/art/a/scene.png") center/cover; aspect-ratio:16/7; overflow:hidden;
+  }
+  .scene::before { content:""; position:absolute; inset:0; background:linear-gradient(#5e121266, #140e0cbb); }
+  .objs { position:absolute; inset:0; display:grid; grid-template-columns:repeat(4,1fr); align-items:end; gap:3%; padding:3% 5% 4%; }
+  .obj {
+    all:unset; cursor:pointer; position:relative; aspect-ratio:1; border-radius:50%;
+    background:var(--cream) center/84% no-repeat; border:4px double var(--ink);
+    box-shadow:0 0 0 4px var(--cream), 0 14px 24px #000a; transition:transform .2s, box-shadow .2s;
+  }
+  .obj span { position:absolute; left:50%; bottom:-30px; transform:translateX(-50%); white-space:nowrap; color:var(--cream); font-size:14px; font-style:italic; text-shadow:0 1px 3px #000; }
+  .obj:hover, .obj:focus-visible { transform:translateY(-6px) rotate(-2deg); box-shadow:0 0 0 4px var(--gold), 0 18px 30px #000c; }
+  .obj.right { box-shadow:0 0 0 6px #e9d58c, 0 0 40px #e9d58c; }
+  .obj.wrong { animation:shake .45s; box-shadow:0 0 0 6px #000, 0 0 0 9px #c33; }
+  @keyframes shake { 25%{transform:translateX(-8px)} 50%{transform:translateX(8px)} 75%{transform:translateX(-4px)} }
+
+  .speech { margin:46px auto 0; max-width:760px; background:var(--cream); border:1px solid var(--ink); padding:12px 18px; text-align:center; box-shadow:inset 0 0 0 4px var(--cream), inset 0 0 0 5px var(--ink); }
+  .speech b { font-family:"IM Fell English SC", serif; color:var(--red); letter-spacing:.08em; }
+  .speech.bad b { color:#2d5a1f; }
+  #line { font-style:italic; }
+
+  #banner { position:fixed; inset:0; display:grid; place-items:center; background:#000b; }
+  #banner[hidden] { display:none; }
+  #banner .card { background:var(--cream); border:2px solid var(--ink); outline:8px solid var(--red); padding:30px 36px; text-align:center; max-width:420px; }
+  #banner h2 { font-family:"IM Fell English SC", serif; font-weight:400; font-size:34px; color:var(--red); }
+  #banner p { margin:10px 0 18px; font-style:italic; }
+  #banner button { font:inherit; background:var(--red); color:var(--cream); border:0; padding:10px 22px; cursor:pointer; font-family:"IM Fell English SC", serif; letter-spacing:.1em; }
+  .tag { position:fixed; top:10px; left:10px; background:var(--ink); color:var(--cream); font:12px/1 system-ui; padding:6px 10px; letter-spacing:.05em; }
+
+  @media (max-width:760px) {
+    body { padding:16px 8px 30px; }
+    .board { padding:18px 14px 22px; outline-width:6px; box-shadow:0 0 0 8px var(--cream); }
+    .stage { grid-template-columns:1fr 1fr; }
+    .riddle { grid-column:1 / -1; grid-row:2; }
+    .oval { width:120px; height:158px; }
+    .scene { aspect-ratio:auto; height:auto; }
+    .objs { position:relative; grid-template-columns:repeat(2,1fr); gap:44px 16%; padding:22px 18% 48px; }
+  }
+</style>
+</head>
+<body>
+<div class="tag">Mockup A · The Case File</div>
+<main class="board">
+  <header>
+    <div class="eyebrow">San Francisco · Case No. 1 of 14</div>
+    <h1>The Case of the Last Bread Bowl</h1>
+    <div class="crime">Someone plans to snatch the last sourdough bread bowl on Fisherman's Wharf.</div>
+    <div class="rule"></div>
+  </header>
+
+  <section class="stage">
+    <div class="portrait">
+      <div class="crown"></div>
+      <div class="oval"><img src="../public/art/a/detective.png" alt="Detective Pierce, a sea lion in a deerstalker"></div>
+      <div class="name">Detective Pierce</div>
+      <div class="role">Sea lion of Pier 39</div>
+    </div>
+
+    <article class="riddle">
+      <div class="num">Riddle the First</div>
+      <p>I climb the Bridge but pay no toll;<br>I swallow towers, spire and pole.<br>No feet, yet through the Gate I creep;<br>the horns all moan, the sailors weep.</p>
+      <div class="hint">Pick the object in the scene that answers the riddle.</div>
+    </article>
+
+    <div class="portrait">
+      <div class="crown"></div>
+      <div class="oval"><img src="../public/art/a/parrot.png" alt="Polly Grafter, a masked green parrot"></div>
+      <div class="name">Polly Grafter</div>
+      <div class="role">Bandit of Telegraph Hill</div>
+    </div>
+  </section>
+
+  <div class="meters">
+    <div>Tries <span id="tries"></span></div>
+    <div>Solved <span id="solved"></span></div>
+  </div>
+
+  <section class="scene">
+    <div class="objs">
+      <button class="obj" data-id="fog" style="background-image:url(../public/art/a/obj1.png)"><span>A jar of fog</span></button>
+      <button class="obj" data-id="bell" style="background-image:url(../public/art/a/obj2.png)"><span>A cable car bell</span></button>
+      <button class="obj" data-id="bread" style="background-image:url(../public/art/a/obj3.png)"><span>A sourdough loaf</span></button>
+      <button class="obj" data-id="paint" style="background-image:url(../public/art/a/obj4.png)"><span>International Orange</span></button>
+    </div>
+  </section>
+
+  <div class="speech" id="speech"><b id="who">Detective Pierce</b> — <span id="line">"Arf. The fog rolls in, and so does crime."</span></div>
+</main>
+
+<div id="banner" hidden><div class="card"><h2></h2><p></p><button>Play again</button></div></div>
+
+<script src="game.js"></script>
+<script>
+  initMockup({
+    answer: "fog",
+    rightLines: ["Elementary, my dear barnacle. ARF!", "Another clue! My whiskers are tingling.", "Case closed. Somebody throw me a sardine."],
+    wrongLines: ["SQUAWK! Wrong, blubber-brain! The bread bowl is MINE!", "Ha! You couldn't find a clue in a clam chowder.", "Polly wants a bread bowl. Polly GETS a bread bowl."],
+  });
+</script>
+</body>
+</html>

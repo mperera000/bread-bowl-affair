@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bread Bowl Affair · A Detective Pierce Mystery</title>
+<meta name="description" content="A San Francisco noir riddle chase. Help Detective Pierce, sea lion of Pier 39, catch Polly Grafter before she eats the last bread bowl.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+SC:wght@500;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stars"></div><div class="rain"></div>
+
+<!-- INTRO -->
+<section id="intro" class="screen on">
+  <div class="presents">A Detective Pierce Mystery</div>
+  <h1>The <em>Bread Bowl</em> Affair</h1>
+  <p class="lede">San Francisco, 11:47 p.m. One sourdough bread bowl remains on Fisherman's Wharf. Polly Grafter, mastermind of Telegraph Hill, has taken it. She is flying home.</p>
+  <div class="duo">
+    <figure><img src="art/game/pierce.png" alt="Detective Pierce, a grave sea lion in a fedora holding a lantern"><figcaption><b>Detective Pierce</b><span>Sea lion of Pier 39. Has not slept since 1989.</span></figcaption></figure>
+    <figure class="villain"><img src="art/game/polly.png" alt="Polly Grafter, a masked green parrot on a lamppost"><figcaption><b>Polly Grafter</b><span>Bandit of Telegraph Hill. Carbs are temporary. Legacy is forever.</span></figcaption></figure>
+  </div>
+  <ol class="rules">
+    <li>Follow Polly across <b>5 stops</b>, Pier 39 to Telegraph Hill.</li>
+    <li>At each stop, read the riddle, examine the clues, and <b>accuse one</b>.</li>
+    <li>Each right answer brings Pierce <b>one step closer</b>. 3 steps and she's caught.</li>
+    <li>Each wrong answer, Polly takes <b>a bite</b>. 3 bites and the bread bowl is gone.</li>
+  </ol>
+  <button class="cta" id="start">Take the case</button>
+  <p class="live" id="live-intro"></p>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
+  <header class="top">
+    <div class="presents small">The Bread Bowl Affair</div>
+    <div class="stop" id="stop"></div>
+  </header>
+
+  <div class="chase" aria-label="Chase progress">
+    <div class="track">
+      <div class="seg"></div><div class="seg"></div><div class="seg"></div>
+      <img id="tok-pierce" class="tok" src="art/game/pierce.png" alt="Pierce">
+      <img id="tok-polly" class="tok polly" src="art/game/polly.png" alt="Polly">
+    </div>
+    <div class="meters">
+      <div><span class="lbl">Distance to Polly</span> <span id="dist"></span></div>
+      <div><span class="lbl">Bread bowl</span> <span id="bowl" class="bowl"></span></div>
+    </div>
+  </div>
+
+  <article class="riddle">
+    <div class="stamp" id="evidence"></div>
+    <div class="num" id="rnum"></div>
+    <p id="rtext"></p>
+    <div class="hint">Tap a clue in the scene to examine it. Then accuse.</div>
+  </article>
+
+  <section class="scene" id="scene"><div class="objs" id="objs"></div></section>
+
+  <div class="speech" id="speech"><b id="who">Detective Pierce</b><span id="line">The fog is thick tonight. So is the plot.</span></div>
+</section>
+
+<!-- EXAMINE -->
+<div class="sheet" id="examine" hidden>
+  <div class="card">
+    <img id="ex-img" alt="">
+    <h3 id="ex-name"></h3>
+    <p id="ex-text"></p>
+    <div class="row"><button class="ghost" id="ex-back">Keep looking</button><button class="cta" id="ex-accuse">Accuse this</button></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="sheet" id="result" hidden>
+  <div class="card">
+    <div class="verdict" id="res-title"></div>
+    <p class="beat" id="res-beat"></p>
+    <div class="quote"><b id="res-who"></b><span id="res-line" class="typing"></span></div>
+    <button class="cta" id="res-next">Next stop</button>
+  </div>
+</div>
+
+<!-- END -->
+<section id="end" class="screen">
+  <div class="presents">Case file closed</div>
+  <h1 id="end-title"></h1>
+  <img id="end-img" class="end-img" alt="">
+  <p class="lede" id="end-text"></p>
+  <div class="quote big"><b id="end-who"></b><span id="end-line" class="typing"></span></div>
+  <button class="cta" id="again">Reopen the case</button>
+  <p class="live" id="live-end"></p>
+</section>
+
+<script src="config.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
