@@ -283,3 +283,14 @@
   #intro { padding-bottom:70px; }
 }
 @media (prefers-reduced-motion: reduce) { .wall { animation:none; } }
+
+/* ---------- clue list: names light up with the clue you're pointing at ---------- */
+.chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; margin-top:14px; }
+.chips::before { content:"Clues in this scene"; width:100%; text-align:center; font:500 13px "Cormorant SC", serif; letter-spacing:.25em; color:#f6ead288; }
+.chips button { font:500 17px "Cormorant Garamond", serif; color:#f6ead2cc; background:#ffffff08; border:1px solid #e8b44a44; border-radius:99px; padding:7px 16px; cursor:pointer; transition:all .2s; }
+.chips button.lit, .chips button:hover, .chips button:focus-visible { color:var(--navy); background:var(--amber); border-color:var(--amber); box-shadow:0 0 24px #ffb85caa; text-shadow:none; }
+.chips button.crossed { opacity:.35; text-decoration:line-through; pointer-events:none; }
+.chips button.picked { background:var(--gold); color:var(--navy); }
+.obj span { color:var(--amber); font-size:15px; font-weight:600; text-shadow:0 0 12px #ffb85c; border-color:var(--amber); }
+.obj.lit { animation:none; background:#ffb85c14 !important; box-shadow:0 0 0 2px #ffb85ccc, 0 0 34px #ffb85c66; }
+.obj.lit span { opacity:1; }

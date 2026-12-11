@@ -10,7 +10,7 @@ const STOPS = [
     place: "Pier 39", note: "where it began", scene: "s1",
     riddle: "I climb the Bridge but pay no toll;<br>I swallow towers, spire and pole.<br>No feet, yet through the Gate I creep;<br>the horns all moan, the sailors weep.",
     objs: [
-      ["fog", "A jar of fog", "Grey, cold, and moving on its own. It was not here five minutes ago."],
+      ["fog", "A jar of fog", "Grey, thin, and moving on its own. It keeps trying to get out. It was not here five minutes ago."],
       ["bell", "A ship's bell", "Brass. Rings when the boats come home. It does not climb anything."],
       ["loaf", "A sourdough loaf", "Crusty. Innocent. Probably."],
       ["paint", "International Orange paint", "The Bridge's own color. Paint goes on towers. It does not swallow them."],
@@ -23,7 +23,7 @@ const STOPS = [
       ["starter", "A jar of sourdough starter", "It bubbles. It breathes. It has outlived every baker who fed it."],
       ["flour", "A sack of flour", "Dry, white, and very still. Flour has never risen on its own."],
       ["crab", "A Dungeness crab", "Alive, certainly. Fed flour? Never. Rises? Only to pinch."],
-      ["breadbowl", "A bread bowl of chowder", "A decoy bread bowl. Polly would never fall for it. Would you?"],
+      ["chowder", "A bowl of clam chowder", "Beloved. Steaming. Fed flour? No. Rises? Only the steam."],
     ],
   },
   {
@@ -59,7 +59,7 @@ const STOPS = [
 ];
 
 // Where each clue is painted in its scene: [left%, top%, width%, height%].
-const SPOTS = {"s1": {"fog": [13, 29, 12, 36], "bell": [47, 31, 14, 15], "loaf": [37, 66, 19, 21], "paint": [69, 63, 24, 27]}, "s2": {"starter": [8, 39, 22, 48], "flour": [30, 50, 23, 37], "crab": [50, 56, 19, 24], "breadbowl": [68, 64, 29, 26]}, "s3": {"cablecar": [5, 51, 26, 34], "bus": [43, 59, 14, 18], "ferry": [72, 40, 18, 15], "bike": [74, 60, 17, 30]}, "s4": {"fortune": [16, 59, 16, 32], "egg": [37, 69, 23, 22], "dumpling": [65, 63, 30, 27], "lantern": [63, 1, 17, 36]}, "s5": {"coit": [10, 20, 8, 40], "pyramid": [30, 22, 9, 44], "lighthouse": [72, 46, 9, 16], "hydrant": [87, 62, 11, 35]}};
+const SPOTS = {"s1": {"fog": [17, 8, 15, 67], "bell": [34, 17, 7, 24], "loaf": [47, 50, 13, 32], "paint": [77, 60, 20, 22]}, "s2": {"starter": [12, 8, 24, 83], "flour": [36, 46, 25, 38], "crab": [60, 54, 11, 28], "chowder": [72, 56, 24, 30]}, "s3": {"cablecar": [5, 51, 26, 34], "bus": [43, 59, 14, 18], "ferry": [72, 40, 18, 15], "bike": [74, 60, 17, 30]}, "s4": {"fortune": [16, 59, 16, 32], "egg": [37, 69, 23, 22], "dumpling": [65, 63, 30, 27], "lantern": [63, 1, 17, 36]}, "s5": {"coit": [10, 20, 8, 40], "pyramid": [30, 22, 9, 44], "lighthouse": [72, 46, 9, 16], "hydrant": [87, 62, 11, 35]}};
 
 const BEATS = {
   right: [
@@ -220,6 +220,18 @@ $("start-m").onclick = start;
 $("again").onclick = start;
 $("chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openExamine(b.dataset.id); });
 $("objs").addEventListener("click", (e) => { const b = e.target.closest(".obj"); if (b) openExamine(b.dataset.id); });
+// Pointing at a clue (in the scene or in the list) lights up both its spot and its name.
+function light(e, on) {
+  const el = e.target.closest("[data-id]");
+  if (!el) return;
+  document.querySelectorAll(`#objs [data-id="${el.dataset.id}"], #chips [data-id="${el.dataset.id}"]`).forEach((x) => x.classList.toggle("lit", on));
+}
+for (const box of ["objs", "chips"]) {
+  $(box).addEventListener("mouseover", (e) => light(e, true));
+  $(box).addEventListener("mouseout", (e) => light(e, false));
+  $(box).addEventListener("focusin", (e) => light(e, true));
+  $(box).addEventListener("focusout", (e) => light(e, false));
+}
 $("ex-back").onclick = () => { $("examine").hidden = true; };
 $("ex-accuse").onclick = accuse;
 $("res-next").onclick = next;
