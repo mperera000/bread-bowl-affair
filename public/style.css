@@ -294,3 +294,34 @@
 .obj span { color:var(--amber); font-size:15px; font-weight:600; text-shadow:0 0 12px #ffb85c; border-color:var(--amber); }
 .obj.lit { animation:none; background:#ffb85c14 !important; box-shadow:0 0 0 2px #ffb85ccc, 0 0 34px #ffb85c66; }
 .obj.lit span { opacity:1; }
+
+/* ---------- game screen fits one view: riddle + answers left, scene right ---------- */
+#game.on { display:grid; grid-template-columns:minmax(300px,360px) 1fr; column-gap:22px;
+  grid-template-areas:"top top" "chase chase" "riddle scene" "chips scene" "speech scene"; grid-template-rows:auto auto auto auto 1fr; align-items:start; max-width:1240px; }
+#game .top { grid-area:top; margin-bottom:8px; }
+#game .chase { grid-area:chase; display:grid; grid-template-columns:1fr auto; gap:28px; align-items:center; padding:8px 18px; margin-bottom:14px; }
+#game .chase .track { height:50px; }
+#game .chase .tok { width:44px; height:44px; top:3px; }
+#game .chase .meters { margin:0; gap:26px; }
+#game .riddle { grid-area:riddle; padding:18px 20px 16px; }
+#game .riddle p { font-size:18px; line-height:1.5; margin-top:6px; }
+#game .riddle .hint { font-size:13px; }
+#game .scene { grid-area:scene; margin:0; align-self:start; }
+#game .chips { grid-area:chips; flex-direction:column; align-items:stretch; gap:8px; margin-top:14px; }
+#game .chips::before { content:"Pick your suspect"; text-align:left; margin-bottom:2px; }
+#game .chips button { text-align:left; padding:9px 16px; font-size:18px; }
+#game .chips button::after { content:"Examine →"; float:right; font-size:13px; font-style:italic; opacity:0; transition:opacity .2s; }
+#game .chips button.lit::after, #game .chips button:hover::after { opacity:.8; }
+#game .speech { grid-area:speech; margin:14px 0 0; max-width:none; text-align:left; padding:10px 14px; }
+#game .speech b { font-size:18px; }
+
+@media (max-width:900px) {
+  #game.on { display:flex; flex-direction:column; }
+  #game .chase { grid-template-columns:1fr; gap:6px; }
+  #game .chase .meters { flex-direction:row; justify-content:space-between; }
+  #game .riddle { order:1; } #game .scene { order:2; margin-top:12px; align-self:stretch; width:100%; } #game .chips { order:3; } #game .speech { order:4; }
+  #game .chips { display:grid; grid-template-columns:1fr 1fr; }
+  #game .chips::before { grid-column:1 / -1; }
+  #game .chips button { font-size:16px; padding:9px 12px; }
+  #game .chips button::after { display:none; }
+}
