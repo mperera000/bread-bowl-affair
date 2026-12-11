@@ -58,6 +58,9 @@ const STOPS = [
   },
 ];
 
+// Where each clue is painted in its scene: [left%, top%, width%, height%].
+const SPOTS = {"s1": {"fog": [13, 29, 12, 36], "bell": [47, 31, 14, 15], "loaf": [37, 66, 19, 21], "paint": [69, 63, 24, 27]}, "s2": {"starter": [8, 39, 22, 48], "flour": [30, 50, 23, 37], "crab": [50, 56, 19, 24], "breadbowl": [68, 64, 29, 26]}, "s3": {"cablecar": [5, 51, 26, 34], "bus": [43, 59, 14, 18], "ferry": [72, 40, 18, 15], "bike": [74, 60, 17, 30]}, "s4": {"fortune": [16, 59, 16, 32], "egg": [37, 69, 23, 22], "dumpling": [65, 63, 30, 27], "lantern": [63, 1, 17, 36]}, "s5": {"coit": [10, 20, 8, 40], "pyramid": [30, 22, 9, 44], "lighthouse": [72, 46, 9, 16], "hydrant": [87, 62, 11, 35]}};
+
 const BEATS = {
   right: [
     "A green feather on the wet boards, still warm. She went inland.",
@@ -129,14 +132,13 @@ function renderStop() {
   $("rnum").textContent = `Riddle ${S.idx + 1} of 5`;
   $("rtext").innerHTML = st.riddle;
   $("scene").style.setProperty("--bg", `url(art/game/${st.scene}.png)`);
-  // Four hiding spots in the painted scene; which clue sits where is shuffled each play.
-  const spots = matchMedia("(max-width:760px)").matches
-    ? [[28, 34, 40], [73, 42, 38], [30, 74, 40], [72, 80, 36]]
-    : [[14, 62, 19], [37, 74, 16], [63, 60, 18], [86, 72, 17]];
-  $("objs").innerHTML = shuffle(st.objs).map(([id, name], i) => {
-    const [x, y, sz] = spots[i];
-    return `<button class="obj" data-id="${id}" style="--x:${x}%;--y:${y}%;--s:${sz}%;--d:${i * 0.8}s" aria-label="Examine: ${name}"><img src="art/game/${id}.png" alt=""><span>${name}</span></button>`;
+  // Each clue is painted into the scene; an invisible button sits over it.
+  const spots = SPOTS[st.scene];
+  $("objs").innerHTML = st.objs.map(([id, name], i) => {
+    const [x, y, w, h] = spots[id];
+    return `<button class="obj" data-id="${id}" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%;--d:${i * 1}s" aria-label="Examine: ${name}"><span>${name}</span></button>`;
   }).join("");
+  $("chips").innerHTML = shuffle(st.objs).map(([id, name]) => `<button data-id="${id}">${name}</button>`).join("");
   renderHud();
 }
 
@@ -158,7 +160,7 @@ async function accuse() {
   $("examine").hidden = true;
   if (error) { $("line").textContent = "The radio is down. Try that accusation again."; return; }
 
-  document.querySelector(`.obj[data-id="${id}"]`)?.classList.add(right ? "picked" : "crossed");
+  document.querySelectorAll(`[data-id="${id}"]`).forEach((el) => el.classList.add(right ? "picked" : "crossed"));
   if (right) S.solved++; else S.misses++;
   renderHud();
   const over = S.solved >= 3 || S.misses >= 3 || S.idx >= 4;
@@ -215,6 +217,7 @@ function start() {
 
 $("start").onclick = start;
 $("again").onclick = start;
+$("chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) openExamine(b.dataset.id); });
 $("objs").addEventListener("click", (e) => { const b = e.target.closest(".obj"); if (b) openExamine(b.dataset.id); });
 $("ex-back").onclick = () => { $("examine").hidden = true; };
 $("ex-accuse").onclick = accuse;
